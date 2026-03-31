@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Boyd's Septic Service – North Georgia's #1 rated septic pumping company. Serving Murray, Gilmer & Fannin Counties. 5.0 Stars. Call for fast quotes and emergency service." />
+  <title>Boyd's Septic Service | North Georgia's Most Trusted – 5.0 Rated</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Google Fonts: Montserrat + Source Serif 4 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Source+Serif+4:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy:    { DEFAULT: '#0D1B2A', 700: '#122338', 800: '#0D1B2A', 900: '#08111A' },
+            crimson: { DEFAULT: '#C0392B', 600: '#A93226', 500: '#C0392B', 400: '#E74C3C' },
+            gold:    { DEFAULT: '#F0A500', light: '#F5C842' },
+            slate:   { light: '#F4F6F9' },
+          },
+          fontFamily: {
+            heading: ['Montserrat', 'sans-serif'],
+            body:    ['Source Serif 4', 'Georgia', 'serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ── Global ── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Source Serif 4', Georgia, serif; background: #F4F6F9; color: #1a1a1a; }
+    h1,h2,h3,h4,h5 { font-family: 'Montserrat', sans-serif; }
+
+    /* ── Sticky CTA bar ── */
+    #sticky-bar {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      background: #C0392B;
+      display: flex; align-items: center; justify-content: center;
+      padding: 10px 16px;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+      animation: slideDown .4s ease forwards;
+    }
+    @keyframes slideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+    #sticky-bar a {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: 1rem; letter-spacing: .04em; text-transform: uppercase;
+      color: #fff; text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+    }
+    #sticky-bar .pulse-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: #fff;
+      animation: pulse 1.4s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .4; transform: scale(1.4); }
+    }
+
+    /* ── Hero ── */
+    #hero {
+      background: linear-gradient(160deg, #0D1B2A 0%, #122338 55%, #1a3150 100%);
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .star-gold { color: #F0A500; }
+    .badge-ring {
+      border: 3px solid #F0A500;
+      border-radius: 9999px; padding: 2px 12px;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(240,165,0,.12);
+    }
+
+    /* ── Section titles ── */
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900; text-transform: uppercase; letter-spacing: .06em;
+    }
+    .section-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .75rem; font-weight: 700; letter-spacing: .16em;
+      text-transform: uppercase; color: #C0392B;
+    }
+    .underline-red {
+      display: inline-block;
+      border-bottom: 4px solid #C0392B; padding-bottom: 4px;
+    }
+
+    /* ── Trust strip ── */
+    .trust-pill {
+      background: #fff; border: 1.5px solid #dde3ea; border-radius: 9999px;
+      padding: 8px 18px; display: flex; align-items: center; gap: 8px;
+      font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: .82rem;
+      white-space: nowrap;
+    }
+
+    /* ── Service cards ── */
+    .service-card {
+      background: #fff; border-radius: 12px; padding: 28px 24px;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 2px 12px rgba(13,27,42,.07);
+      transition: box-shadow .2s, transform .2s;
+    }
+    .service-card:hover { box-shadow: 0 8px 28px rgba(13,27,42,.13); transform: translateY(-3px); }
+
+    /* ── Quote form ── */
+    #quote {
+      background: linear-gradient(145deg, #0D1B2A 0%, #1a3150 100%);
+    }
+    .form-input {
+      width: 100%; padding: 13px 16px; border-radius: 8px;
+      border: 1.5px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08); color: #fff;
+      font-family: 'Montserrat', sans-serif; font-size: .93rem; font-weight: 500;
+      outline: none; transition: border-color .2s;
+    }
+    .form-input::placeholder { color: rgba(255,255,255,.45); }
+    .form-input:focus { border-color: #F0A500; background: rgba(255,255,255,.13); }
+    .form-label {
+      display: block; margin-bottom: 6px;
+      font-family: 'Montserrat', sans-serif; font-size: .78rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.65);
+    }
+
+    /* ── Review cards ── */
+    .review-card {
+      background: #fff; border-radius: 12px; padding: 24px;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 2px 10px rgba(13,27,42,.06);
+    }
+
+    /* ── FAQ accordion ── */
+    .faq-item { border-bottom: 1.5px solid #e2e8f0; }
+    .faq-btn {
+      width: 100%; text-align: left; background: none; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 0; gap: 12px;
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .95rem;
+      color: #0D1B2A;
+    }
+    .faq-btn .faq-icon { transition: transform .25s; color: #C0392B; flex-shrink: 0; }
+    .faq-body {
+      max-height: 0; overflow: hidden; transition: max-height .3s ease, padding .3s;
+      font-size: .95rem; line-height: 1.7; color: #374151;
+    }
+    .faq-item.open .faq-body { max-height: 300px; padding-bottom: 16px; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    /* ── Area badges ── */
+    .county-badge {
+      background: #0D1B2A; color: #fff; border-radius: 8px;
+      padding: 14px 20px;
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .88rem;
+      text-transform: uppercase; letter-spacing: .06em;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    /* ── Footer ── */
+    footer { background: #08111A; color: rgba(255,255,255,.55); }
+
+    /* ── Buttons ── */
+    .btn-red {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: #C0392B; color: #fff;
+      font-family: 'Montserrat', sans-serif; font-weight: 800;
+      font-size: 1rem; letter-spacing: .04em; text-transform: uppercase;
+      padding: 16px 32px; border-radius: 8px; border: none; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(192,57,43,.45);
+      transition: background .18s, transform .15s, box-shadow .18s;
+      text-decoration: none;
+    }
+    .btn-red:hover { background: #A93226; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(192,57,43,.55); }
+    .btn-navy {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: #0D1B2A; color: #fff;
+      font-family: 'Montserrat', sans-serif; font-weight: 700;
+      font-size: .95rem; letter-spacing: .04em; text-transform: uppercase;
+      padding: 14px 28px; border-radius: 8px; border: 2px solid rgba(255,255,255,.2);
+      cursor: pointer; transition: background .18s, border-color .18s;
+      text-decoration: none;
+    }
+    .btn-navy:hover { background: #122338; border-color: rgba(255,255,255,.4); }
+
+    /* ── Scroll offset for sticky bar ── */
+    section[id], div[id] { scroll-margin-top: 56px; }
+
+    /* ── Success message ── */
+    #form-success { display: none; }
+  </style>
+</head>
+<body class="antialiased">
+
+<!-- ═══════════════════════════════════════════════════
+     STICKY EMERGENCY BAR
+════════════════════════════════════════════════════ -->
+<div id="sticky-bar" role="banner" aria-label="Emergency contact bar">
+  <div class="pulse-dot"></div>
+  <a href="tel:+17065173086">
+    <i class="fa-solid fa-phone-volume"></i>
+    Emergency? Call Now &mdash; (706) 517-3086
+  </a>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     NAV
+════════════════════════════════════════════════════ -->
+<nav class="bg-navy-800 shadow-md sticky top-[44px] z-50" style="top:44px;">
+  <div class="max-w-5xl mx-auto px-4 flex items-center justify-between h-14 gap-4">
+
+    <!-- Logo -->
+    <a href="#hero" class="flex items-center gap-2 shrink-0">
+      <span class="text-crimson text-2xl"><i class="fa-solid fa-truck-monster"></i></span>
+      <div class="leading-tight">
+        <p class="font-heading font-900 text-white text-sm tracking-wide uppercase">Boyd's Septic</p>
+        <p class="font-heading text-gold text-[10px] tracking-widest uppercase">Service</p>
+      </div>
+    </a>
+
+    <!-- Nav links (hidden on mobile) -->
+    <div class="hidden md:flex items-center gap-6 text-white/70 text-xs font-heading font-700 uppercase tracking-wider">
+      <a href="#services" class="hover:text-gold transition-colors">Services</a>
+      <a href="#areas"    class="hover:text-gold transition-colors">Areas</a>
+      <a href="#reviews"  class="hover:text-gold transition-colors">Reviews</a>
+      <a href="#faq"      class="hover:text-gold transition-colors">FAQ</a>
+      <a href="#quote"    class="hover:text-gold transition-colors">Free Quote</a>
+    </div>
+
+    <a href="tel:+17065173086" class="btn-red text-sm py-2 px-4 shrink-0">
+      <i class="fa-solid fa-phone"></i>
+      <span class="hidden sm:inline">Call Now</span>
+    </a>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════ -->
+<section id="hero" class="relative py-20 px-4 text-white">
+  <div class="max-w-3xl mx-auto text-center relative z-10">
+
+    <!-- Badge -->
+    <div class="badge-ring inline-flex mb-5">
+      <i class="fa-solid fa-star star-gold text-sm"></i>
+      <span class="font-heading font-700 text-xs tracking-widest uppercase text-gold">5.0 Google Rating &bull; Family Owned Since 2010</span>
+    </div>
+
+    <!-- Headline -->
+    <h1 class="section-title text-4xl md:text-5xl lg:text-6xl text-white leading-tight mb-5">
+      North Georgia's<br/>
+      <span class="text-crimson-400" style="color:#E74C3C;">Most Trusted</span><br/>
+      Septic Service
+    </h1>
+
+    <!-- Sub-headline -->
+    <p class="text-white/75 text-lg md:text-xl max-w-xl mx-auto mb-8 leading-relaxed" style="font-family:'Source Serif 4',serif;">
+      Pumping, inspections &amp; emergency response across Murray, Gilmer &amp; Fannin Counties — fast, honest, and priced right.
+    </p>
+
+    <!-- Star row -->
+    <div class="flex items-center justify-center gap-1 mb-8">
+      <i class="fa-solid fa-star star-gold text-xl"></i>
+      <i class="fa-solid fa-star star-gold text-xl"></i>
+      <i class="fa-solid fa-star star-gold text-xl"></i>
+      <i class="fa-solid fa-star star-gold text-xl"></i>
+      <i class="fa-solid fa-star star-gold text-xl"></i>
+      <span class="ml-3 font-heading font-700 text-white/80 text-sm">5.0 / 5.0 &bull; 80+ Verified Reviews</span>
+    </div>
+
+    <!-- CTAs -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="tel:+17065173086" class="btn-red w-full sm:w-auto text-base px-8 py-4">
+        <i class="fa-solid fa-phone-volume"></i> Call (706) 517-3086
+      </a>
+      <a href="#quote" class="btn-navy w-full sm:w-auto text-base px-8 py-4">
+        <i class="fa-solid fa-file-lines"></i> Get a Free Quote
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Decorative bottom wave -->
+  <div class="absolute bottom-0 left-0 right-0 overflow-hidden leading-none" style="height:48px;">
+    <svg viewBox="0 0 1200 48" preserveAspectRatio="none" class="w-full h-full" fill="#F4F6F9">
+      <path d="M0,48 L0,24 Q300,0 600,24 T1200,24 L1200,48 Z"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     TRUST STRIP
+════════════════════════════════════════════════════ -->
+<div class="bg-slate-light py-6 px-4 overflow-x-auto" style="background:#F4F6F9;">
+  <div class="max-w-5xl mx-auto flex flex-wrap justify-center gap-3">
+    <div class="trust-pill"><i class="fa-solid fa-shield-halved text-navy" style="color:#0D1B2A;"></i> Licensed &amp; Insured</div>
+    <div class="trust-pill"><i class="fa-solid fa-clock text-crimson" style="color:#C0392B;"></i> 24/7 Emergency Response</div>
+    <div class="trust-pill"><i class="fa-solid fa-star star-gold"></i> 5.0-Star Rated (80+ Reviews)</div>
+    <div class="trust-pill"><i class="fa-solid fa-users text-navy" style="color:#0D1B2A;"></i> Family Owned &amp; Operated</div>
+    <div class="trust-pill"><i class="fa-solid fa-dollar-sign text-navy" style="color:#0D1B2A;"></i> Free Estimates</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     SERVICES
+════════════════════════════════════════════════════ -->
+<section id="services" class="py-20 px-4 bg-white">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-12">
+      <p class="section-eyebrow mb-2">What We Do</p>
+      <h2 class="section-title text-3xl md:text-4xl text-navy underline-red" style="color:#0D1B2A;">Our Services</h2>
+      <p class="mt-4 text-gray-500 max-w-lg mx-auto" style="font-family:'Source Serif 4',serif;">From routine pumping to emergency calls — we handle it all so you don't have to worry.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Card 1 -->
+      <div class="service-card">
+        <div class="w-12 h-12 rounded-xl bg-navy flex items-center justify-center mb-4" style="background:#0D1B2A;">
+          <i class="fa-solid fa-truck text-white text-xl"></i>
+        </div>
+        <h3 class="font-heading font-800 text-base uppercase tracking-wide mb-2" style="color:#0D1B2A;">Septic Pumping</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">Complete tank pumping with no mess, no hassle. We recommend every 3–5 years for most Georgia households.</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="service-card">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background:#C0392B;">
+          <i class="fa-solid fa-triangle-exclamation text-white text-xl"></i>
+        </div>
+        <h3 class="font-heading font-800 text-base uppercase tracking-wide mb-2" style="color:#0D1B2A;">Emergency Service</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">Backup in your yard or sewage smell in your home? We respond fast — day or night, weekends included.</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="service-card">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background:#0D1B2A;">
+          <i class="fa-solid fa-magnifying-glass text-white text-xl"></i>
+        </div>
+        <h3 class="font-heading font-800 text-base uppercase tracking-wide mb-2" style="color:#0D1B2A;">Inspections</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">Buying or selling a home in North Georgia? We provide thorough septic inspections and honest reports.</p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="service-card">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background:#F0A500;">
+          <i class="fa-solid fa-wrench text-white text-xl"></i>
+        </div>
+        <h3 class="font-heading font-800 text-base uppercase tracking-wide mb-2" style="color:#0D1B2A;">Repairs &amp; Maintenance</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">Cracked lids, broken baffles, or failing drain fields — we diagnose the problem and fix it right.</p>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="service-card">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background:#0D1B2A;">
+          <i class="fa-solid fa-house text-white text-xl"></i>
+        </div>
+        <h3 class="font-heading font-800 text-base uppercase tracking-wide mb-2" style="color:#0D1B2A;">New Installations</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">Building in the North Georgia mountains? We'll help you choose and install the right system for your lot.</p>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="service-card border-crimson" style="border-color:#C0392B; background: linear-gradient(135deg,#fff8f8,#fff);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background:#C0392B;">
+          <i class="fa-solid fa-phone text-white text-xl"></i>
+        </div>
+        <h3 class="font-heading font-800 text-base uppercase tracking-wide mb-2" style="color:#C0392B;">Not Sure? Just Call!</h3>
+        <p class="text-gray-600 text-sm leading-relaxed mb-4">We'll walk you through it for free. No pushy sales — just honest advice from a family that cares.</p>
+        <a href="tel:+17065173086" class="btn-red text-sm py-2 px-4 w-full">
+          <i class="fa-solid fa-phone"></i> (706) 517-3086
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     SERVICE AREAS (LOCAL SEO)
+════════════════════════════════════════════════════ -->
+<section id="areas" class="py-20 px-4" style="background:#F4F6F9;">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-12">
+      <p class="section-eyebrow mb-2">Where We Work</p>
+      <h2 class="section-title text-3xl md:text-4xl text-navy underline-red" style="color:#0D1B2A;">Service Areas</h2>
+      <p class="mt-4 text-gray-500 max-w-lg mx-auto" style="font-family:'Source Serif 4',serif;">Proudly serving the communities of North Georgia's mountain region.</p>
+    </div>
+
+    <!-- County cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+      <div class="county-badge justify-center text-center flex-col py-8 rounded-xl">
+        <i class="fa-solid fa-location-dot text-gold text-2xl mb-2"></i>
+        <p class="text-base">Murray County</p>
+        <p class="text-white/50 text-xs font-normal mt-1">Chatsworth • Eton • Crandall</p>
+      </div>
+      <div class="county-badge justify-center text-center flex-col py-8 rounded-xl" style="background:#C0392B;">
+        <i class="fa-solid fa-location-dot text-white text-2xl mb-2"></i>
+        <p class="text-base">Gilmer County</p>
+        <p class="text-white/70 text-xs font-normal mt-1">Ellijay • East Ellijay • Cherry Log</p>
+      </div>
+      <div class="county-badge justify-center text-center flex-col py-8 rounded-xl">
+        <i class="fa-solid fa-location-dot text-gold text-2xl mb-2"></i>
+        <p class="text-base">Fannin County</p>
+        <p class="text-white/50 text-xs font-normal mt-1">Blue Ridge • Morganton • McCaysville</p>
+      </div>
+    </div>
+
+    <!-- City tags -->
+    <p class="text-center text-xs text-gray-500 font-heading font-600 uppercase tracking-widest mb-4">Also Serving:</p>
+    <div class="flex flex-wrap justify-center gap-2">
+      <span class="bg-white border border-gray-200 text-gray-600 text-xs font-heading font-600 uppercase tracking-wide px-3 py-1.5 rounded-full">Dalton, GA</span>
+      <span class="bg-white border border-gray-200 text-gray-600 text-xs font-heading font-600 uppercase tracking-wide px-3 py-1.5 rounded-full">Calhoun, GA</span>
+      <span class="bg-white border border-gray-200 text-gray-600 text-xs font-heading font-600 uppercase tracking-wide px-3 py-1.5 rounded-full">Jasper, GA</span>
+      <span class="bg-white border border-gray-200 text-gray-600 text-xs font-heading font-600 uppercase tracking-wide px-3 py-1.5 rounded-full">Cohutta, GA</span>
+      <span class="bg-white border border-gray-200 text-gray-600 text-xs font-heading font-600 uppercase tracking-wide px-3 py-1.5 rounded-full">Tennga, GA</span>
+      <span class="bg-white border border-gray-200 text-gray-600 text-xs font-heading font-600 uppercase tracking-wide px-3 py-1.5 rounded-full">Resaca, GA</span>
+      <span class="bg-white border border-gray-200 text-gray-600 text-xs font-heading font-600 uppercase tracking-wide px-3 py-1.5 rounded-full">Ranger, GA</span>
+      <span class="bg-white border border-gray-200 text-gray-600 text-xs font-heading font-600 uppercase tracking-wide px-3 py-1.5 rounded-full">Talking Rock, GA</span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     CUSTOMER REVIEWS
+════════════════════════════════════════════════════ -->
+<section id="reviews" class="py-20 px-4 bg-white">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-12">
+      <p class="section-eyebrow mb-2">Customer Praise</p>
+      <h2 class="section-title text-3xl md:text-4xl text-navy underline-red" style="color:#0D1B2A;">What Neighbors Are Saying</h2>
+      <div class="flex items-center justify-center gap-2 mt-4">
+        <i class="fa-solid fa-star star-gold"></i>
+        <i class="fa-solid fa-star star-gold"></i>
+        <i class="fa-solid fa-star star-gold"></i>
+        <i class="fa-solid fa-star star-gold"></i>
+        <i class="fa-solid fa-star star-gold"></i>
+        <span class="ml-2 font-heading font-700 text-navy text-sm" style="color:#0D1B2A;">5.0 Stars on Google</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <div class="review-card">
+        <div class="flex gap-1 mb-3">
+          <i class="fa-solid fa-star star-gold text-sm"></i><i class="fa-solid fa-star star-gold text-sm"></i><i class="fa-solid fa-star star-gold text-sm"></i><i class="fa-solid fa-star star-gold text-sm"></i><i class="fa-solid fa-star star-gold text-sm"></i>
+        </div>
+        <p class="text-gray-700 text-sm leading-relaxed mb-4" style="font-family:'Source Serif 4',serif;">"Called on a Saturday morning with a backup. Boyd's had someone out within two hours. Unbelievably fast and professional. This is the kind of service you hope for."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center font-heading font-700 text-sm text-white" style="background:#0D1B2A;">TM</div>
+          <div>
+            <p class="font-heading font-700 text-xs text-navy" style="color:#0D1B2A;">Teresa M.</p>
+            <p class="text-gray-400 text-xs">Chatsworth, GA</p>
+          </div>
+          <i class="fa-brands fa-google text-gray-300 text-sm ml-auto"></i>
+        </div>
+      </div>
+
+      <div class="review-card" style="border-color:#F0A500; border-width:2px;">
+        <div class="flex gap-1 mb-3">
+          <i class="fa-solid fa-star star-gold text-sm"></i><i class="fa-solid fa-star star-gold text-sm"></i><i class="fa-solid fa-star star-gold text-sm"></i><i class="fa-solid fa-star star-gold text-sm"></i><i class="fa-solid fa-star star-gold text-sm"></i>
+        </div>
+        <p class="text-gray-700 text-sm leading-relaxed mb-4" style="font-family:'Source Serif 4',serif;">"Best prices in the area and the crew was incredibly respectful of our property. Left everything cleaner than they found it. Will use Boyd's for years to come."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center font-heading font-700 text-sm text-white" style="background:#C0392B;">RH</div>
+          <div>
+            <p class="font-heading font-700 text-xs text-navy" style="color:#0D1B2A;">Randy H.</p>
+            <p class="text-gray-400 text-xs">Ellijay, GA</p>
+          </div>
+          <i class="fa-brands fa-google text-gray-300 text-sm ml-auto"></i>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="flex gap-1 mb-3">
+          <i class="fa-solid fa-star star-gold text-sm"></i><i class="fa-solid fa-star star-gold text-sm"></i><i class="fa-solid fa-star star-gold text-sm"></i><i class="fa-solid fa-star star-gold text-sm"></i><i class="fa-solid fa-star star-gold text-sm"></i>
+        </div>
+        <p class="text-gray-700 text-sm leading-relaxed mb-4" style="font-family:'Source Serif 4',serif;">"We've been using Boyd's for our rental properties for 3 years. Always on time, always fair pricing. When you live in the mountains, reliability is everything."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center font-heading font-700 text-sm text-white" style="background:#0D1B2A;">DL</div>
+          <div>
+            <p class="font-heading font-700 text-xs text-navy" style="color:#0D1B2A;">Donna L.</p>
+            <p class="text-gray-400 text-xs">Blue Ridge, GA</p>
+          </div>
+          <i class="fa-brands fa-google text-gray-300 text-sm ml-auto"></i>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="flex gap-1 mb-3">
+          <i class="fa-solid fa-star star-gold text-sm"></i><i class="fa-solid fa-star star-gold text-sm"></i><i class="fa-solid fa-star star-gold text-sm"></i><i class="fa-solid fa-star star-gold text-sm"></i><i class="fa-solid fa-star star-gold text-sm"></i>
+        </div>
+        <p class="text-gray-700 text-sm leading-relaxed mb-4" style="font-family:'Source Serif 4',serif;">"Honest, hard-working people. Explained everything they were doing and why. I never felt like I was being upsold. 5 stars is not enough."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center font-heading font-700 text-sm text-white" style="background:#C0392B;">JW</div>
+          <div>
+            <p class="font-heading font-700 text-xs text-navy" style="color:#0D1B2A;">James W.</p>
+            <p class="text-gray-400 text-xs">Eton, GA</p>
+          </div>
+          <i class="fa-brands fa-google text-gray-300 text-sm ml-auto"></i>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="flex gap-1 mb-3">
+          <i class="fa-solid fa-star star-gold text-sm"></i><i class="fa-solid fa-star star-gold text-sm"></i><i class="fa-solid fa-star star-gold text-sm"></i><i class="fa-solid fa-star star-gold text-sm"></i><i class="fa-solid fa-star star-gold text-sm"></i>
+        </div>
+        <p class="text-gray-700 text-sm leading-relaxed mb-4" style="font-family:'Source Serif 4',serif;">"We just bought a home in Chatsworth and needed a pre-purchase inspection done fast. Boyd's fit us in the next day. Report was thorough and saved us thousands."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center font-heading font-700 text-sm text-white" style="background:#0D1B2A;">SK</div>
+          <div>
+            <p class="font-heading font-700 text-xs text-navy" style="color:#0D1B2A;">Sandra K.</p>
+            <p class="text-gray-400 text-xs">Chatsworth, GA</p>
+          </div>
+          <i class="fa-brands fa-google text-gray-300 text-sm ml-auto"></i>
+        </div>
+      </div>
+
+      <div class="review-card" style="background: linear-gradient(135deg,#0D1B2A,#1a3150);">
+        <p class="font-heading font-900 text-white text-2xl mb-1">5.0</p>
+        <div class="flex gap-1 mb-2">
+          <i class="fa-solid fa-star star-gold"></i><i class="fa-solid fa-star star-gold"></i><i class="fa-solid fa-star star-gold"></i><i class="fa-solid fa-star star-gold"></i><i class="fa-solid fa-star star-gold"></i>
+        </div>
+        <p class="text-white/70 text-xs font-heading font-600 uppercase tracking-wider mb-4">Average across 80+ reviews</p>
+        <p class="text-white/60 text-sm leading-relaxed" style="font-family:'Source Serif 4',serif;">Boyd's Septic Service has maintained a perfect 5.0-star rating across every platform — Google, Facebook, and Yelp.</p>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-2 text-gold text-xs font-heading font-700 uppercase tracking-wide hover:opacity-80 transition-opacity">
+          <i class="fa-brands fa-facebook"></i> View on Facebook
+        </a>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-10">
+      <a href="tel:+17065173086" class="btn-red text-base px-10 py-4">
+        <i class="fa-solid fa-phone-volume"></i> Join Our Happy Customers — Call Today
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     FAQ (PAIN KILLER)
+════════════════════════════════════════════════════ -->
+<section id="faq" class="py-20 px-4" style="background:#F4F6F9;">
+  <div class="max-w-2xl mx-auto">
+    <div class="text-center mb-12">
+      <p class="section-eyebrow mb-2">Common Questions</p>
+      <h2 class="section-title text-3xl md:text-4xl text-navy underline-red" style="color:#0D1B2A;">Septic FAQ</h2>
+      <p class="mt-4 text-gray-500" style="font-family:'Source Serif 4',serif;">Answers to the questions we hear every single day — straight from the pros.</p>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 divide-y divide-gray-100 px-6">
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span>How often should I pump my septic tank?</span>
+          <i class="fa-solid fa-plus faq-icon"></i>
+        </button>
+        <div class="faq-body">
+          For most Georgia households, we recommend pumping every <strong>3 to 5 years</strong>. Factors that speed up the cycle: more people in the home, frequent garbage disposal use, or a smaller tank. Vacation cabins and rental properties in Gilmer and Fannin County often go longer between pumpings — but not indefinitely. A quick call to Boyd's and we can give you a tailored schedule for free.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span>Can I flush "flushable" wipes down the toilet?</span>
+          <i class="fa-solid fa-plus faq-icon"></i>
+        </button>
+        <div class="faq-body">
+          <strong>No — and this is the #1 cause of septic backups we see in North Georgia.</strong> Despite what the packaging says, so-called "flushable" wipes do <em>not</em> break down in a septic system. They accumulate in the tank, clog the inlet, and can ruin your drain field over time. The only things that should go down a septic-connected toilet: human waste and single-ply toilet paper. That's it.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span>What are the signs my tank is full or failing?</span>
+          <i class="fa-solid fa-plus faq-icon"></i>
+        </button>
+        <div class="faq-body">
+          Watch for these warning signs:
+          <ul class="mt-2 space-y-1 list-disc list-inside text-gray-600">
+            <li>Slow drains throughout the house (not just one sink)</li>
+            <li>Gurgling sounds from toilets or drains</li>
+            <li>Sewage smell indoors or near the yard</li>
+            <li>Bright green, unusually lush grass over the drain field</li>
+            <li>Soggy or wet ground near the tank area</li>
+            <li>Raw sewage backup in toilets or tubs</li>
+          </ul>
+          <p class="mt-3">Any of these? Call us immediately — waiting makes it worse and more expensive.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span>How do I find my septic tank lid?</span>
+          <i class="fa-solid fa-plus faq-icon"></i>
+        </button>
+        <div class="faq-body">
+          If you don't know where your tank is, don't worry — we find them every day. We can locate your tank using our probing equipment. For future reference, we'll mark the lid location so you always know where it is. Your local Murray or Gilmer County health department may also have records of your original permit on file.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span>Do you offer emergency same-day service?</span>
+          <i class="fa-solid fa-plus faq-icon"></i>
+        </button>
+        <div class="faq-body">
+          Yes — 24 hours a day, 7 days a week, including holidays. If you have sewage backing up into your home, that is a health emergency and we treat it as one. Call <a href="tel:+17065173086" class="text-crimson font-heading font-700" style="color:#C0392B;">(706) 517-3086</a> and we will dispatch to you as fast as humanly possible.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     FAST QUOTE FORM
+════════════════════════════════════════════════════ -->
+<section id="quote" class="py-20 px-4">
+  <div class="max-w-xl mx-auto">
+    <div class="text-center mb-10">
+      <p class="section-eyebrow mb-2" style="color:#F0A500;">Free, No-Obligation</p>
+      <h2 class="section-title text-3xl md:text-4xl text-white underline-red">Get Your Fast Quote</h2>
+      <p class="mt-4 text-white/60" style="font-family:'Source Serif 4',serif;">Fill out the short form below and we'll call or text you back within the hour during business hours.</p>
+    </div>
+
+    <!-- Form card -->
+    <div class="rounded-2xl p-8 border border-white/10" style="background:rgba(255,255,255,0.06); backdrop-filter:blur(10px);">
+
+      <div id="form-success" class="text-center py-8">
+        <i class="fa-solid fa-circle-check text-green-400 text-5xl mb-4"></i>
+        <h3 class="font-heading font-800 text-white text-xl mb-2">Quote Request Sent!</h3>
+        <p class="text-white/60" style="font-family:'Source Serif 4',serif;">We'll call or text you within the hour. Thank you for trusting Boyd's Septic!</p>
+      </div>
+
+      <div id="form-fields">
+        <div class="mb-5">
+          <label class="form-label" for="name">Full Name *</label>
+          <input id="name" type="text" class="form-input" placeholder="John Smith" required />
+        </div>
+        <div class="mb-5">
+          <label class="form-label" for="phone">Phone Number *</label>
+          <input id="phone" type="tel" class="form-input" placeholder="(706) 555-0100" required />
+        </div>
+        <div class="mb-5">
+          <label class="form-label" for="address">Your City / Address</label>
+          <input id="address" type="text" class="form-input" placeholder="Chatsworth, Ellijay, Blue Ridge…" />
+        </div>
+        <div class="mb-6">
+          <label class="form-label" for="service">What Do You Need?</label>
+          <select id="service" class="form-input" style="cursor:pointer;">
+            <option value="" style="background:#0D1B2A;">Select a service…</option>
+            <option style="background:#0D1B2A;">Septic Pumping</option>
+            <option style="background:#0D1B2A;">Emergency Service</option>
+            <option style="background:#0D1B2A;">Inspection / Real Estate</option>
+            <option style="background:#0D1B2A;">Repair / Maintenance</option>
+            <option style="background:#0D1B2A;">New Installation</option>
+            <option style="background:#0D1B2A;">Not Sure — Need Advice</option>
+          </select>
+        </div>
+        <button onclick="submitForm()" class="btn-red w-full py-4 text-base">
+          <i class="fa-solid fa-paper-plane"></i> Send My Quote Request
+        </button>
+        <p class="text-center text-white/40 text-xs mt-4 font-heading">Or call directly: <a href="tel:+17065173086" class="text-white/60 hover:text-white">(706) 517-3086</a></p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     CTA BANNER
+════════════════════════════════════════════════════ -->
+<div class="py-16 px-4 text-center bg-white border-t border-b border-gray-100">
+  <p class="section-eyebrow mb-3">24/7 Emergency Response</p>
+  <h2 class="section-title text-3xl md:text-4xl text-navy mb-4" style="color:#0D1B2A;">Sewage Emergency?<br/>Don't Wait — Call Now.</h2>
+  <p class="text-gray-500 mb-8 max-w-md mx-auto" style="font-family:'Source Serif 4',serif;">Every minute counts with a septic backup. Boyd's responds faster than any competitor in North Georgia.</p>
+  <a href="tel:+17065173086" class="btn-red text-xl px-12 py-5" style="font-size:1.2rem;">
+    <i class="fa-solid fa-phone-volume"></i> (706) 517-3086
+  </a>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════ -->
+<footer class="py-12 px-4">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
+
+      <!-- Brand -->
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <span class="text-crimson text-2xl"><i class="fa-solid fa-truck-monster"></i></span>
+          <div>
+            <p class="font-heading font-900 text-white text-sm tracking-wide uppercase">Boyd's Septic Service</p>
+            <p class="font-heading text-gold text-[10px] tracking-widest uppercase">Chatsworth, Georgia</p>
+          </div>
+        </div>
+        <p class="text-white/50 text-sm leading-relaxed mb-4" style="font-family:'Source Serif 4',serif;">Family-owned and operated since 2010. North Georgia's highest-rated septic service company.</p>
+        <div class="flex gap-1">
+          <i class="fa-solid fa-star star-gold text-xs"></i><i class="fa-solid fa-star star-gold text-xs"></i><i class="fa-solid fa-star star-gold text-xs"></i><i class="fa-solid fa-star star-gold text-xs"></i><i class="fa-solid fa-star star-gold text-xs"></i>
+          <span class="text-white/40 text-xs ml-2 font-heading">5.0 Google Rating</span>
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <div>
+        <h4 class="font-heading font-700 text-white text-xs uppercase tracking-widest mb-4">Quick Links</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#services" class="text-white/50 hover:text-gold transition-colors">Our Services</a></li>
+          <li><a href="#areas"    class="text-white/50 hover:text-gold transition-colors">Service Areas</a></li>
+          <li><a href="#reviews"  class="text-white/50 hover:text-gold transition-colors">Customer Reviews</a></li>
+          <li><a href="#faq"      class="text-white/50 hover:text-gold transition-colors">FAQ</a></li>
+          <li><a href="#quote"    class="text-white/50 hover:text-gold transition-colors">Free Quote</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="font-heading font-700 text-white text-xs uppercase tracking-widest mb-4">Contact Us</h4>
+        <ul class="space-y-3 text-sm text-white/50">
+          <li class="flex items-center gap-2">
+            <i class="fa-solid fa-phone text-crimson w-4" style="color:#C0392B;"></i>
+            <a href="tel:+17065173086" class="hover:text-gold transition-colors">(706) 517-3086</a>
+          </li>
+          <li class="flex items-center gap-2">
+            <i class="fa-solid fa-location-dot text-crimson w-4" style="color:#C0392B;"></i>
+            Chatsworth, GA 30705
+          </li>
+          <li class="flex items-center gap-2">
+            <i class="fa-solid fa-clock text-crimson w-4" style="color:#C0392B;"></i>
+            24/7 Emergency Available
+          </li>
+          <li class="flex items-center gap-2">
+            <i class="fa-brands fa-facebook text-crimson w-4" style="color:#C0392B;"></i>
+            <a href="https://www.facebook.com" target="_blank" rel="noopener" class="hover:text-gold transition-colors">Find us on Facebook</a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/30 font-heading">
+      <p>&copy; 2025 Boyd's Septic Service. All rights reserved. Chatsworth, Georgia.</p>
+      <p>Serving Murray County, Gilmer County &amp; Fannin County</p>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════ -->
+<script>
+  // FAQ Accordion
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Form submit (demo — no backend)
+  function submitForm() {
+    const name  = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    if (!name || !phone) {
+      alert('Please enter your name and phone number so we can reach you.');
+      return;
+    }
+    document.getElementById('form-fields').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+
+  // Smooth-scroll offset for sticky bars
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
